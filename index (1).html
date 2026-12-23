@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز الحجي للمستلزمات الصناعية ومواد البناء</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'Segoe UI', 'Tahoma', 'sans-serif'],
+                    },
+                    colors: {
+                        navyDark: '#1C252C',
+                        navyLight: '#26323B',
+                        indYellow: '#F39C12',
+                        indOrange: '#E67E22',
+                        silverGray: '#BDC3C7',
+                        lightBg: '#F4F6F8',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { box-sizing: border-box; }
+        html, body {
+            font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+            background-color: #F4F6F8;
+            color: #1C252C;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        svg { max-width: 100%; flex-shrink: 0; }
+        .industrial-grid-bg {
+            background-image: radial-gradient(rgba(243, 156, 18, 0.14) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .product-card {
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 28px -10px rgba(28, 37, 44, 0.2);
+            border-color: #F39C12;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#F4F6F8] text-[#1C252C]">
+
+    <div id="toast-container" class="fixed bottom-4 left-4 right-4 sm:right-auto z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-[#1C252C] text-white shadow-xl border-b-4 border-[#F39C12]">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3">
+            <div class="flex flex-wrap items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-11 h-11 rounded-2xl bg-[#F39C12] text-[#1C252C] flex items-center justify-center shadow-md shrink-0">
+                        <svg width="24" height="24" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <h1 id="header-store-name" class="text-sm sm:text-lg lg:text-xl font-black tracking-tight text-white leading-snug truncate">
+                            مركز الحجي للمستلزمات الصناعية ومواد البناء
+                        </h1>
+                        <p id="header-store-subtitle" class="text-[11px] sm:text-xs text-[#BDC3C7] font-semibold truncate">
+                            خردوات • عدة صناعية • كهربائيات • صحية
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="top-admin-btn" onclick="handleAdminAccess()" type="button"
+                        class="flex items-center gap-1.5 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-[#26323B] hover:bg-slate-700 text-[#F39C12] border border-[#F39C12]/40 transition cursor-pointer">
+                        <svg width="16" height="16" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                        <span id="top-admin-btn-text">الإدارة</span>
+                    </button>
+
+                    <button onclick="openDirectWhatsApp()" type="button"
+                        class="flex items-center gap-1.5 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl text-xs sm:text-sm font-black bg-emerald-600 hover:bg-emerald-500 text-white shadow-md transition cursor-pointer">
+                        <span>💬 واتساب</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Admin Panel -->
+    <section id="admin-panel" class="hidden bg-[#26323B] text-white border-b-4 border-[#F39C12] shadow-lg">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span id="cloud-status-dot" class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <h2 class="text-sm sm:text-base font-black text-[#F39C12]">لوحة التحكم والإدارة المتقدمة</h2>
+                    <span id="cloud-status-label" class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-[11px] font-bold">
+                        مرتبط بالسحابة (Firebase)
+                    </span>
+                    <span id="default-pin-warning" class="hidden px-2 py-0.5 rounded-md bg-red-500/20 border border-red-400/40 text-red-200 text-[11px] font-bold">
+                        تنبيه: الرمز الافتراضي 1234 — غيّره من الإعدادات
+                    </span>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="openProductModal()" class="px-3.5 py-2 rounded-xl bg-[#F39C12] hover:bg-[#E67E22] text-[#1C252C] text-xs sm:text-sm font-black shadow-sm transition cursor-pointer">
+                        + إضافة صنف جديد
+                    </button>
+                    <button type="button" onclick="pushToFirebase(true)" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition cursor-pointer">
+                        ☁️ رفع التعديلات للسحابة
+                    </button>
+                    <button type="button" onclick="pullFromFirebase(true)" class="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold transition cursor-pointer">
+                        🔄 تحديث من السحابة
+                    </button>
+                    <button type="button" onclick="openBulkModal()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-bold transition cursor-pointer">
+                        📊 تعديل جماعي
+                    </button>
+                    <button type="button" onclick="openImportModal()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-bold transition cursor-pointer">
+                        📥 CSV / Excel
+                    </button>
+                    <button type="button" onclick="openSettingsModal()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-bold transition cursor-pointer">
+                        ⚙️ الإعدادات والسحابة
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Exchange Rate Bar -->
+            <div class="p-3 rounded-2xl bg-[#1C252C] border border-[#F39C12]/30 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-extrabold text-slate-300">سعر صرف الدولار اليوم:</span>
+                    <div class="flex items-center gap-1.5 bg-[#26323B] px-2.5 py-1.5 rounded-xl border border-white/15">
+                        <span class="text-xs font-black text-white" dir="ltr">1 $ =</span>
+                        <input type="number" id="quick-syp-rate" step="any" min="1" onchange="updateQuickExchangeRate(this.value)"
+                            class="w-24 px-2 py-1 rounded-lg bg-white text-[#1C252C] text-xs sm:text-sm font-black text-center outline-none focus:ring-2 focus:ring-[#F39C12]" dir="ltr">
+                        <span class="text-xs font-extrabold text-[#F39C12]">ل.س</span>
+                    </div>
+                    <button type="button" onclick="setPresetRate(158)" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-[#F39C12] text-[11px] font-extrabold cursor-pointer">
+                        158 (جديدة)
+                    </button>
+                    <button type="button" onclick="setPresetRate(15800)" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 text-[11px] font-bold cursor-pointer">
+                        15,800 (قديمة)
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold text-slate-300">تقريب الليرة:</span>
+                    <select id="syp-rounding-select" onchange="updateSypRounding(this.value)"
+                        class="px-2.5 py-1.5 rounded-xl bg-[#26323B] text-white border border-white/20 text-xs font-bold outline-none focus:border-[#F39C12]">
+                        <option value="1">بدون تقريب</option>
+                        <option value="5">لأقرب 5 ل.س</option>
+                        <option value="10">لأقرب 10 ل.س</option>
+                        <option value="50">لأقرب 50 ل.س</option>
+                        <option value="100">لأقرب 100 ل.س</option>
+                        <option value="500">لأقرب 500 ل.س</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                <div class="p-3 rounded-2xl bg-[#1C252C]/90 border border-white/10">
+                    <div class="text-[11px] text-slate-400 font-bold">إجمالي الأصناف</div>
+                    <div id="stat-total-items" class="text-lg font-black text-white mt-0.5">0</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-[#1C252C]/90 border border-emerald-500/30">
+                    <div class="text-[11px] text-emerald-300 font-bold">الأصناف المتوفرة</div>
+                    <div id="stat-in-stock" class="text-lg font-black text-emerald-400 mt-0.5">0</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-[#1C252C]/90 border border-red-500/30">
+                    <div class="text-[11px] text-red-300 font-bold">نفدت الكمية</div>
+                    <div id="stat-out-stock" class="text-lg font-black text-red-400 mt-0.5">0</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-[#1C252C]/90 border border-white/10">
+                    <div class="text-[11px] text-slate-400 font-bold">إجمالي القطع</div>
+                    <div id="stat-total-qty" class="text-lg font-black text-[#F39C12] mt-0.5">0</div>
+                </div>
+                <div class="col-span-2 sm:col-span-1 p-3 rounded-2xl bg-[#1C252C]/90 border border-[#F39C12]/40">
+                    <div class="text-[11px] text-slate-300 font-bold">القيمة البيعية للمخزون</div>
+                    <div id="stat-total-value-usd" dir="ltr" class="text-base font-black text-white mt-0.5 text-right">0.00 $</div>
+                    <div id="stat-total-value-syp" class="text-[11px] font-extrabold text-[#F39C12]">0 ل.س</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hero & Filters -->
+    <section class="bg-[#1C252C] text-white industrial-grid-bg py-5 sm:py-7 border-b border-slate-300">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-lg bg-[#F39C12]/20 text-[#F39C12] text-xs font-extrabold border border-[#F39C12]/30 mb-1.5">
+                        كتالوج الأصناف والأسعار المحدّث
+                    </span>
+                    <h2 id="hero-welcome-text" class="text-lg sm:text-2xl font-extrabold text-white leading-snug">
+                        تصفّح العدد الصناعية ومستلزمات البناء — اضغط على أي صنف للطلب الفوري عبر واتساب
+                    </h2>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                    <div class="bg-[#26323B] px-3 py-2 rounded-xl border border-white/10">
+                        المعروض: <strong id="results-count" class="text-white font-black">74 صنف</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-2.5 items-stretch lg:items-center">
+                <div class="relative flex-grow">
+                    <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-slate-400">
+                        <svg width="18" height="18" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </div>
+                    <input type="text" id="search-input" oninput="renderProducts()"
+                        placeholder="ابحث باسم الصنف أو رقم الموديل (مثال: HPT28138 ، مطرقة ، سيليكون ، مفك)..."
+                        class="w-full pr-10 pl-10 py-3 rounded-2xl bg-white text-[#1C252C] placeholder-slate-400 border-2 border-transparent focus:border-[#F39C12] outline-none text-xs sm:text-sm font-semibold shadow-md transition">
+                    <button id="clear-search-btn" onclick="clearSearch()" type="button" class="hidden absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 hover:text-slate-700 cursor-pointer">
+                        <svg width="18" height="18" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <select id="sort-select" onchange="renderProducts()" class="px-3 py-2.5 rounded-xl bg-[#26323B] text-white border border-white/15 text-xs font-bold outline-none focus:border-[#F39C12]">
+                        <option value="default">الترتيب: الافتراضي</option>
+                        <option value="price-asc">السعر: من الأقل للأعلى</option>
+                        <option value="price-desc">السعر: من الأعلى للأقل</option>
+                        <option value="name-asc">الاسم: أ - ي</option>
+                    </select>
+
+                    <label class="inline-flex items-center gap-1.5 cursor-pointer bg-[#26323B] hover:bg-slate-700 text-white px-3 py-2.5 rounded-xl border border-white/15 select-none transition">
+                        <input type="checkbox" id="in-stock-only" onchange="renderProducts()" class="w-4 h-4 accent-[#F39C12] rounded">
+                        <span class="text-xs font-bold">المتوفر فقط</span>
+                    </label>
+                </div>
+            </div>
+
+            <div id="category-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1 pb-0.5"></div>
+        </div>
+    </section>
+
+    <!-- Main Products Grid -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-6">
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5"></div>
+
+        <div id="empty-state" class="hidden text-center py-14 px-4 bg-white rounded-3xl border border-slate-200 shadow-sm my-4">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-3xl">🔍</div>
+            <h3 class="text-lg font-extrabold text-[#1C252C] mb-1">لم يتم العثور على صنف مطابق</h3>
+            <p class="text-slate-500 text-sm mb-5">جرّب البحث باسم مختلف أو برقم موديل آخر، أو أعد عرض جميع الأقسام.</p>
+            <button type="button" onclick="resetFilters()" class="px-6 py-2.5 rounded-xl bg-[#1C252C] hover:bg-[#26323B] text-[#F39C12] text-sm font-extrabold transition cursor-pointer">
+                إظهار جميع الأصناف
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#1C252C] text-[#BDC3C7] border-t-4 border-[#F39C12] mt-10 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm">
+            <div class="flex items-center gap-2 font-extrabold text-white">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#F39C12]"></span>
+                <span id="footer-store-name">مركز الحجي للمستلزمات الصناعية ومواد البناء</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <span>تصفّح الأصناف وأرسل طلبك مباشرة عبر الواتساب</span>
+                <button type="button" onclick="openDirectWhatsApp()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition cursor-pointer">
+                    💬 تواصل واتساب مباشر
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 2. Product Modal -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+        <div onclick="closeProductModal()" class="fixed inset-0 bg-[#1C252C]/65 backdrop-blur-xs"></div>
+        <div class="relative min-h-screen flex items-center justify-center p-4">
+            <div class="relative bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-slate-200 z-10">
+                <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-200">
+                    <h3 id="product-modal-title" class="text-base sm:text-lg font-black text-[#1C252C]">إضافة صنف جديد</h3>
+                    <button type="button" onclick="closeProductModal()" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 cursor-pointer">✕</button>
+                </div>
+
+                <form id="product-form" onsubmit="saveProduct(event)" class="space-y-3.5">
+                    <input type="hidden" id="prod-id">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-extrabold text-slate-700 mb-1">اسم الصنف *</label>
+                            <input type="text" id="prod-name" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#F39C12] outline-none text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold text-slate-700 mb-1">كود الصنف *</label>
+                            <input type="text" id="prod-code" required dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#F39C12] outline-none text-sm font-mono uppercase">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-xs font-extrabold text-slate-700 mb-1">القسم *</label>
+                            <select id="prod-category" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-[#F39C12] outline-none text-sm bg-white">
+                                <option value="عدد يدوية">عدد يدوية</option>
+                                <option value="قياس وموازين">قياس وموازين</option>
+                                <option value="دهان وسيليكون">دهان وسيليكون</option>
+                                <option value="كهربائيات">كهربائيات</option>
+                                <option value="صحية وبواري">صحية وبواري</option>
+                                <option value="سلامة ومعدات">سلامة ومعدات</option>
+                                <option value="عدد وملحقات">عدد وملحقات</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold text-slate-700 mb-1">سعر المبيع ($) *</label>
+                            <input type="number" id="prod-price" step="0.01" min="0" required dir="ltr" oninput="updateModalSypPreview()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-[#F39C12] outline-none text-sm font-bold text-left">
+                            <div id="modal-syp-preview" class="text-[11px] font-bold text-[#E67E22] mt-0.5">≈ 0 ل.س</div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold text-slate-700 mb-1">الكمية بالمخزون</label>
+                            <input type="number" id="prod-qty" step="1" min="0" value="1" dir="ltr" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-[#F39C12] outline-none text-sm font-bold text-left">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-extrabold text-slate-700 mb-1">حالة التوفر</label>
+                            <select id="prod-stock" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#F39C12] outline-none text-sm bg-white">
+                                <option value="true">متوفر في المركز</option>
+                                <option value="false">غير متوفر حالياً</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold text-slate-700 mb-1">تمييز الصنف</label>
+                            <select id="prod-featured" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#F39C12] outline-none text-sm bg-white">
+                                <option value="false">عادي</option>
+                                <option value="true">⭐ عرض خاص / مميز</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-extrabold text-slate-700 mb-1">المواصفات الفنية</label>
+                        <textarea id="prod-desc" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-[#F39C12] outline-none text-sm"></textarea>
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                        <label class="block text-xs font-extrabold text-slate-700">صورة الصنف</label>
+                        <div class="flex items-center gap-3">
+                            <div id="image-preview-box" class="w-16 h-16 rounded-xl bg-white border border-slate-200 flex items-center justify-center overflow-hidden shrink-0 text-2xl">🛠️</div>
+                            <div class="flex-grow space-y-1.5">
+                                <label class="inline-flex items-center justify-center px-3.5 py-2 rounded-xl bg-[#1C252C] hover:bg-[#26323B] text-[#F39C12] text-xs font-extrabold cursor-pointer transition">
+                                    <span>📷 اختر صورة من الهاتف</span>
+                                    <input type="file" id="prod-image-file" accept="image/*" onchange="handleImageUpload(event)" class="hidden">
+                                </label>
+                                <button type="button" onclick="clearProductImage()" class="text-xs text-red-600 hover:underline mr-2 font-bold cursor-pointer">حذف</button>
+                            </div>
+                        </div>
+                        <input type="url" id="prod-image-url" oninput="handleImageUrlInput(this.value)" placeholder="أو رابط صورة مباشر (https://...)" dir="ltr" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-left focus:border-[#F39C12] outline-none">
+                        <input type="hidden" id="prod-image-data">
+                    </div>
+
+                    <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-200">
+                        <button type="button" onclick="closeProductModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm cursor-pointer">إلغاء</button>
+                        <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#F39C12] hover:bg-[#E67E22] text-[#1C252C] font-black text-sm shadow-md cursor-pointer">حفظ ومزامنة</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Bulk Price Modal -->
+    <div id="bulk-modal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+        <div onclick="closeBulkModal()" class="fixed inset-0 bg-[#1C252C]/65 backdrop-blur-xs"></div>
+        <div class="relative min-h-screen flex items-center justify-center p-4">
+            <div class="relative bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200 z-10 space-y-4">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+                    <h3 class="text-base sm:text-lg font-black text-[#1C252C]">📊 تعديل جماعي للأسعار</h3>
+                    <button type="button" onclick="closeBulkModal()" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 cursor-pointer">✕</button>
+                </div>
+                <form onsubmit="applyBulkPriceChange(event)" class="space-y-3.5">
+                    <div>
+                        <label class="block text-xs font-extrabold text-slate-700 mb-1">القسم المستهدف:</label>
+                        <select id="bulk-category" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                            <option value="الكل">جميع الأصناف</option>
+                            <option value="عدد يدوية">عدد يدوية</option>
+                            <option value="قياس وموازين">قياس وموازين</option>
+                            <option value="دهان وسيليكون">دهان وسيليكون</option>
+                            <option value="كهربائيات">كهربائيات</option>
+                            <option value="صحية وبواري">صحية وبواري</option>
+                            <option value="سلامة ومعدات">سلامة ومعدات</option>
+                            <option value="عدد وملحقات">عدد وملحقات</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold text-slate-700 mb-1">نسبة التعديل (%):</label>
+                        <input type="number" id="bulk-percent" step="0.5" required placeholder="مثال: 10 أو -5" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-black text-left focus:border-[#F39C12] outline-none">
+                    </div>
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button type="button" onclick="closeBulkModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm cursor-pointer">إلغاء</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl bg-[#F39C12] text-[#1C252C] font-black text-sm cursor-pointer">تطبيق ومزامنة</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Import / Export CSV Modal -->
+    <div id="import-modal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+        <div onclick="closeImportModal()" class="fixed inset-0 bg-[#1C252C]/65 backdrop-blur-xs"></div>
+        <div class="relative min-h-screen flex items-center justify-center p-4">
+            <div class="relative bg-white rounded-3xl max-w-xl w-full p-5 sm:p-6 shadow-2xl border border-slate-200 z-10 space-y-4">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+                    <h3 class="text-base sm:text-lg font-black text-[#1C252C]">📥 استيراد وتصدير جدول الأصناف</h3>
+                    <button type="button" onclick="closeImportModal()" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 cursor-pointer">✕</button>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-1">
+                    <p class="font-extrabold">تصدير جدول الأسعار إلى Excel (CSV):</p>
+                    <button type="button" onclick="exportProductsCSV()" class="mt-2 px-4 py-2 rounded-xl bg-[#1C252C] text-[#F39C12] font-extrabold text-xs cursor-pointer">
+                        ⬇️ تنزيل جدول الأصناف (CSV / Excel)
+                    </button>
+                </div>
+                <div class="space-y-2">
+                    <label class="block text-xs font-extrabold text-slate-700">استيراد أصناف (الكود, الاسم, القسم, السعر $, الكمية):</label>
+                    <textarea id="csv-paste-area" rows="4" class="w-full p-3 rounded-xl border border-slate-300 text-xs font-mono focus:border-[#F39C12] outline-none"></textarea>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                        <label class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold cursor-pointer">
+                            📂 رفع ملف CSV
+                            <input type="file" accept=".csv,.txt" onchange="handleCSVFileUpload(event)" class="hidden">
+                        </label>
+                        <button type="button" onclick="processCSVImport()" class="px-5 py-2.5 rounded-xl bg-[#F39C12] text-[#1C252C] font-black text-xs sm:text-sm cursor-pointer">
+                            استيراد ومزامنة
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Settings, ShamCash & Firebase Modal -->
+    <div id="settings-modal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+        <div onclick="closeSettingsModal()" class="fixed inset-0 bg-[#1C252C]/65 backdrop-blur-xs"></div>
+        <div class="relative min-h-screen flex items-center justify-center p-4">
+            <div class="relative bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-slate-200 z-10 space-y-4">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+                    <h3 class="text-base sm:text-lg font-black text-[#1C252C]">⚙️ الإعدادات والسحابة</h3>
+                    <button type="button" onclick="closeSettingsModal()" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 cursor-pointer">✕</button>
+                </div>
+
+                <form onsubmit="saveStoreSettings(event)" class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-extrabold text-slate-700 mb-1">اسم المركز / المتجر</label>
+                        <input type="text" id="set-store-name" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-[#F39C12] outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold text-slate-700 mb-1">الشعار الوصفي</label>
+                        <input type="text" id="set-store-subtitle" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-[#F39C12] outline-none">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-extrabold text-slate-700 mb-1">رقم واتساب الطلبات</label>
+                            <input type="text" id="set-whatsapp" placeholder="9639xxxxxxxx" dir="ltr" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm text-left font-mono focus:border-[#F39C12] outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold text-slate-700 mb-1">تغيير الرمز السري للإدارة</label>
+                            <input type="password" id="set-admin-pin" placeholder="اتركه فارغاً للإبقاء" dir="ltr" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm text-left font-mono focus:border-[#F39C12] outline-none">
+                        </div>
+                    </div>
+
+                    <div class="p-3 rounded-2xl bg-sky-50 border border-sky-200 space-y-1.5">
+                        <label class="block text-xs font-extrabold text-sky-900">رابط قاعدة بيانات Firebase (مدمج مسبقاً):</label>
+                        <input type="url" id="set-firebase-url" dir="ltr" class="w-full px-3 py-2 rounded-xl bg-white border border-sky-300 text-xs font-mono text-left focus:border-[#F39C12] outline-none">
+                    </div>
+
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-[#1C252C] hover:bg-[#26323B] text-[#F39C12] font-extrabold text-sm shadow-sm cursor-pointer">
+                        حفظ الإعدادات ومزامنة السحابة
+                    </button>
+                </form>
+
+                <div class="pt-3 border-t border-slate-200 space-y-2">
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="exportDataJSON()" class="flex-1 py-2 px-3 rounded-xl bg-amber-100 text-amber-900 font-extrabold text-xs cursor-pointer">
+                            ⬇️ نسخة احتياطية JSON
+                        </button>
+                        <label class="flex-1 py-2 px-3 rounded-xl bg-slate-100 text-slate-800 font-extrabold text-xs text-center cursor-pointer">
+                            ⬆️ استيراد JSON
+                            <input type="file" accept=".json" onchange="importDataJSON(event)" class="hidden">
+                        </label>
+                    </div>
+                    <button type="button" onclick="confirmResetIngcoData()" class="text-xs text-red-600 hover:underline font-bold cursor-pointer">
+                        إعادة ضبط الكتالوج الافتراضي (74 صنف INGCO)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. PIN Modal -->
+    <div id="pin-modal" class="fixed inset-0 z-50 hidden">
+        <div onclick="closePinModal()" class="fixed inset-0 bg-[#1C252C]/70 backdrop-blur-xs"></div>
+        <div class="relative min-h-screen flex items-center justify-center p-4">
+            <div class="relative bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl z-10 text-center space-y-4 border-t-4 border-[#F39C12]">
+                <div class="w-12 h-12 mx-auto rounded-2xl bg-[#1C252C] text-[#F39C12] flex items-center justify-center text-xl">🔒</div>
+                <h3 class="text-lg font-black text-[#1C252C]">دخول إدارة المركز</h3>
+                <p class="text-xs text-slate-500">أدخل الرمز السري للوصول إلى التعديل وإدارة الأسعار<br>(الافتراضي: <strong class="font-mono text-[#1C252C]">1234</strong>)</p>
+                <p id="pin-lockout-msg" class="hidden text-xs font-extrabold text-red-600 bg-red-50 py-2 px-3 rounded-xl border border-red-200"></p>
+                <form onsubmit="verifyAdminPin(event)" class="space-y-3">
+                    <input type="password" id="pin-input" placeholder="••••" dir="ltr" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-center text-lg font-mono tracking-widest focus:border-[#F39C12] outline-none">
+                    <div class="flex gap-2">
+                        <button type="button" onclick="closePinModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm cursor-pointer">إلغاء</button>
+                        <button type="submit" id="pin-submit-btn" class="flex-1 py-2.5 rounded-xl bg-[#1C252C] text-[#F39C12] font-extrabold text-sm cursor-pointer">دخول</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. Confirm Modal -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden">
+        <div onclick="closeConfirmModal()" class="fixed inset-0 bg-[#1C252C]/65 backdrop-blur-xs"></div>
+        <div class="relative min-h-screen flex items-center justify-center p-4">
+            <div class="relative bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl z-10 text-center space-y-4">
+                <div class="w-12 h-12 mx-auto rounded-2xl bg-red-100 text-red-600 flex items-center justify-center text-xl">⚠️</div>
+                <h3 id="confirm-title" class="text-lg font-black text-[#1C252C]">تأكيد الإجراء</h3>
+                <p id="confirm-message" class="text-xs sm:text-sm text-slate-600">هل أنت متأكد؟</p>
+                <div class="flex gap-2 pt-1">
+                    <button type="button" onclick="closeConfirmModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm cursor-pointer">تراجع</button>
+                    <button type="button" id="confirm-yes-btn" class="flex-1 py-2.5 rounded-xl bg-red-600 text-white font-extrabold text-sm cursor-pointer">نعم، متأكد</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const DEFAULT_FIREBASE_URL = 'https://alhajji-center-85f24-default-rtdb.europe-west1.firebasedatabase.app';
+        const STORAGE_KEY_PRODUCTS = 'alhajji_store_products_v4';
+        const STORAGE_KEY_SETTINGS = 'alhajji_store_settings_v4';
+        const STORAGE_KEY_CART = 'alhajji_store_cart_v4';
+        const SESSION_ADMIN_KEY = 'alhajji_admin_session_v4';
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const isCustomerViewOnly = urlParams.get('view') === 'customer';
+
+        const CATEGORIES = [
+            { id: 'الكل', label: 'الكل (74)', icon: '📦' },
+            { id: 'عروض مميزة', label: 'عروض مميزة', icon: '⭐' },
+            { id: 'عدد يدوية', label: 'عدد يدوية', icon: '🔨' },
+            { id: 'قياس وموازين', label: 'قياس وموازين', icon: '📏' },
+            { id: 'دهان وسيليكون', label: 'دهان وسيليكون', icon: '🖌️' },
+            { id: 'كهربائيات', label: 'كهربائيات', icon: '⚡' },
+            { id: 'صحية وبواري', label: 'صحية وبواري', icon: '🚰' },
+            { id: 'سلامة ومعدات', label: 'سلامة ومعدات', icon: '🦺' },
+            { id: 'عدد وملحقات', label: 'عدد وملحقات', icon: '⚙️' }
+        ];
+
+        const DEFAULT_SETTINGS = {
+            storeName: 'مركز الحجي للمستلزمات الصناعية ومواد البناء',
+            storeSubtitle: 'خردوات • عدة صناعية • كهربائيات • صحية',
+            whatsapp: '963900000000',
+            sypRate: 158,
+            sypRounding: 1,
+            firebaseUrl: DEFAULT_FIREBASE_URL,
+            shamCashCode: '',
+            shamCashQR: '',
+            adminPinHash: '',
+            isDefaultPin: true
+        };
+
+        const INITIAL_74_PRODUCTS = [
+            { id: 'ingco_01', code: 'HPT28138', name: 'مالج ستانلستيل يد معدني', category: 'عدد يدوية', price: 7.00, qty: 3, inStock: true, featured: false, description: 'مالج بناء وتلييس مصنوع من الستانلس ستيل المقاوم للصدأ مع مقبض معدني متين.' },
+            { id: 'ingco_02', code: 'HTBP010128', name: 'وزرة عدة 9 جيوب قماشية', category: 'سلامة ومعدات', price: 10.00, qty: 2, inStock: true, featured: true, description: 'حزام ووزرة عمل قماشية مقواة تحتوي على 9 جيوب لتنظيم العدد والمسامير أثناء العمل.' },
+            { id: 'ingco_03', code: 'HBC0824', name: 'مقراض حديد راس فولاذ "24 صناعي', category: 'عدد يدوية', price: 15.00, qty: 1, inStock: true, featured: true, description: 'مقراض قص حديد التسليح والأسلاك السميكة بطول 24 انش ورأس فولاذي مقسى.' },
+            { id: 'ingco_04', code: 'HASS01', name: 'سيليكون أبيض 300 مم', category: 'دهان وسيليكون', price: 4.00, qty: 3, inStock: true, featured: false, description: 'عبوة سيليكون عازل ولاصق باللون الأبيض سعة 300 مل للاستخدامات الصحية والبناء.' },
+            { id: 'ingco_05', code: 'HASS02', name: 'سيليكون شفاف 300 مم', category: 'دهان وسيليكون', price: 4.00, qty: 3, inStock: true, featured: false, description: 'عبوة سيليكون شفاف عالي الالتصاق سعة 300 مل للزجاج والألمنيوم والأعمال الصحية.' },
+            { id: 'ingco_06', code: 'HKTWC0401', name: 'طقم ازميل حفر خشب 4 قطع صناعي', category: 'عدد يدوية', price: 13.00, qty: 1, inStock: true, featured: false, description: 'طقم أزاميل نجارة احترافية 4 قياسات مختلفة بشفرات فولاذية حادة ومقابض مريحة.' },
+            { id: 'ingco_07', code: 'HSMT081025-1', name: 'متر 10م مكوشك مطبوع عالوجهين', category: 'قياس وموازين', price: 7.00, qty: 3, inStock: true, featured: false, description: 'شريط قياس بطول 10 أمتار هيكل مطاطي مقاوم للصدمات وطباعة واضحة على الوجهين.' },
+            { id: 'ingco_08', code: 'HSMT08525-1', name: 'متر مكوشك 5 متر 25 مم', category: 'قياس وموازين', price: 4.00, qty: 5, inStock: true, featured: false, description: 'متر قياس 5 أمتار بعرض شريط 25 مم وهيكل خارجي مكسو بالمطاط.' },
+            { id: 'ingco_09', code: 'HSMT80532M', name: 'متر مكوشك مطبوع عالوجهين 5*32 متري فقط محدث صناعي', category: 'قياس وموازين', price: 9.00, qty: 1, inStock: true, featured: true, description: 'متر قياس صناعي عريض 32 مم بطول 5 أمتار بتدريج متري واضح ومطبوع على الوجهين.' },
+            { id: 'ingco_10', code: 'HSMT08316-1', name: 'متر 3م مكوشك مطبوع عالوجهين', category: 'قياس وموازين', price: 2.00, qty: 5, inStock: true, featured: false, description: 'متر قياس عملي بطول 3 أمتار بتغليف مطاطي ومطبوع على الوجهين.' },
+            { id: 'ingco_11', code: 'AKISD0901', name: 'طقم مفكات متغير 9 قطع ضمن علبة بلاستيك صناعي', category: 'عدد يدوية', price: 7.00, qty: 2, inStock: true, featured: false, description: 'طقم مفكات برؤوس قابلة للتبديل 9 قطع محفوظة داخل علبة تنظيم بلاستيكية.' },
+            { id: 'ingco_12', code: 'HSL58060', name: 'ميزان زئبق 60 سم 3 عيون المنيوم تصميم جديد من انجكو', category: 'قياس وموازين', price: 5.00, qty: 3, inStock: true, featured: false, description: 'ميزان تسوية ألمنيوم مقوى بطول 60 سم مزود بـ 3 فقاعات قياس عالية الدقة.' },
+            { id: 'ingco_13', code: 'HSL58040', name: 'ميزان زيبق أصفر المنيوم 40 سم تصميم جديد من انجكو', category: 'قياس وموازين', price: 4.00, qty: 3, inStock: true, featured: false, description: 'ميزان تسوية ألمنيوم بطول 40 سم باللون الأصفر الصناعي.' },
+            { id: 'ingco_14', code: 'HKTWB2705', name: 'فرشاة بولاد 5 صفوف يد بلاستيك', category: 'عدد وملحقات', price: 2.00, qty: 5, inStock: true, featured: false, description: 'فرشاة سلك فولاذي 5 صفوف لإزالة الصدأ وتنظيف المعادن واللحام بمقبض بلاستيكي.' },
+            { id: 'ingco_15', code: 'TSB423045', name: 'ديسك قصاصة اعشاب على البنزين 40 سن', category: 'عدد وملحقات', price: 10.00, qty: 2, inStock: true, featured: false, description: 'قرص قص أعشاب وشجيرات فولاذي 40 سناً مخصص لقصاصات العشب التي تعمل بالبنزين.' },
+            { id: 'ingco_16', code: 'HIT0155028', name: 'مقياس اشعة تحت الحمراء', category: 'قياس وموازين', price: 10.00, qty: 1, inStock: true, featured: true, description: 'جهاز قياس درجة الحرارة عن بُعد بالأشعة تحت الحمراء بشاشة رقمية فورية.' },
+            { id: 'ingco_17', code: 'SI0248', name: 'كاوي لحام كهربائي 40 واط صناعي', category: 'كهربائيات', price: 10.00, qty: 1, inStock: true, featured: false, description: 'كاوي لحام قصدير كهربائي باستطاعة 40 واط تسخين سريع للاستخدام الصناعي والإلكتروني.' },
+            { id: 'ingco_18', code: 'HCH81008', name: 'شاكوش نجار 220 غرام (ستانلس ستيل)', category: 'عدد يدوية', price: 5.00, qty: 5, inStock: true, featured: false, description: 'شاكوش نجارة خفيف بوزن 220 غرام مصنوع من الستانلس ستيل.' },
+            { id: 'ingco_19', code: 'HRUH8908', name: 'مطرقة كوشوك بيضاء 220 غرام صناعية', category: 'عدد يدوية', price: 4.50, qty: 5, inStock: true, featured: false, description: 'مطرقة مطاطية بيضاء لا تترك أثراً بوزن 220 غرام لأعمال البلاط والتركيب.' },
+            { id: 'ingco_20', code: 'HAX0811250', name: 'بلطة فولاذ 1250 غرام محدثة', category: 'عدد يدوية', price: 15.00, qty: 2, inStock: true, featured: false, description: 'بلطة تقطيع فولاذية مقساة بوزن 1250 غرام مع قبضة مريحة ومقاومة للانزلاق.' },
+            { id: 'ingco_21', code: 'HSBB12246', name: 'نسلة منشار حديد نعومة السن 24، ربطة 10 قطع صناعية', category: 'عدد وملحقات', price: 1.00, qty: 10, inStock: true, featured: false, description: 'شفرة منشار حديد صناعية مرنة بنعومة 24 سناً في الانش.' },
+            { id: 'ingco_22', code: 'HHFS3068', name: 'منشار حديد قياس 300 مم 12 انش', category: 'عدد يدوية', price: 5.00, qty: 1, inStock: true, featured: false, description: 'قوس منشار حديد قياس 12 انش (300 مم) بهيكل معدني متين لشد الشفرة بإحكام.' },
+            { id: 'ingco_23', code: 'HCH81016', name: 'شاكوش نجار 450 غرام', category: 'عدد يدوية', price: 6.00, qty: 5, inStock: true, featured: false, description: 'شاكوش نجار قياسي بوزن 450 غرام مع مخلب لخلع المسامير وقبضة مريحة.' },
+            { id: 'ingco_24', code: 'HGNG64', name: 'قفاز (XL) وجه مغطس Nitrile لون ابيض و برتقالي', category: 'سلامة ومعدات', price: 0.80, qty: 24, inStock: true, featured: false, description: 'قفازات عمل مقاس XL مغطسة بالنيتريل المقاوم للاحتكاك والزيوت.' },
+            { id: 'ingco_25', code: 'HSPP20202', name: 'مرش يدوي 2L للمبيدات ومعقمات', category: 'عدد وملحقات', price: 8.00, qty: 3, inStock: true, featured: false, description: 'مرش ضغط يدوي سعة 2 لتر لرش المبيدات الزراعية والمعقمات بفوهة قابلة للضبط.' },
+            { id: 'ingco_26', code: 'WB11001', name: 'فرشاة طربوش منحسة 100 مم قطر 0.3 مم', category: 'عدد وملحقات', price: 4.00, qty: 10, inStock: true, featured: false, description: 'فرشاة سلك نحاسي دائرية بقطر 100 مم تُركب على الصاروخ لتنظيف المعادن واللحام.' },
+            { id: 'ingco_27', code: 'HSPP30502', name: 'مرش يدوي 5L للمبيدات ومعقمات مع خرطوم 1.2 m', category: 'عدد وملحقات', price: 16.00, qty: 1, inStock: true, featured: false, description: 'مرش ضغط سعة 5 لتر مزود بخرطوم بطول 1.2 متر وحزام حمل للكتف.' },
+            { id: 'ingco_28', code: 'HMH82500', name: 'مطرقة فولاذ 500 غرام محدث', category: 'عدد يدوية', price: 5.00, qty: 6, inStock: true, featured: false, description: 'مطرقة حدادة فولاذية رأس مربع بوزن 500 غرام بتصميم مقبض مريح.' },
+            { id: 'ingco_29', code: 'HRHT281002', name: 'رول دهان "4 قبضة بلاستيك', category: 'دهان وسيليكون', price: 1.20, qty: 10, inStock: true, featured: false, description: 'رول دهان صغير قياس 4 انش للزوايا والأماكن الضيقة مع مقبض بلاستيكي.' },
+            { id: 'ingco_30', code: 'HRHT052301', name: 'رول دهان زياتي "9 فيبر 7 مم صناعي', category: 'دهان وسيليكون', price: 3.00, qty: 10, inStock: true, featured: false, description: 'رول دهان صناعي قياس 9 انش بوبر 7 مم مخصص للدهانات الزيتية والأسطح الملساء.' },
+            { id: 'ingco_31', code: 'SSH092LYB.41', name: 'جزمة عمالية سوداء قياس 41', category: 'سلامة ومعدات', price: 10.00, qty: 2, inStock: true, featured: false, description: 'جزمة سلامة مهنية عالية الساق باللون الأسود مقاومة للماء والانزلاق قياس 41.' },
+            { id: 'ingco_32', code: 'SSH092LYB.44', name: 'جزمة عمالية سوداء قياس 44', category: 'سلامة ومعدات', price: 10.00, qty: 2, inStock: true, featured: false, description: 'جزمة سلامة مهنية عالية الساق باللون الأسود مقاومة للماء والانزلاق قياس 44.' },
+            { id: 'ingco_33', code: 'HPS3306', name: 'منشار زراعي صناعي قبضة كوشوك "13 محدث', category: 'عدد يدوية', price: 8.00, qty: 1, inStock: true, featured: false, description: 'منشار تقليم أشجار منحني بطول 13 انش بأسنان حادة وقبضة مطاطية مانعة للانزلاق.' },
+            { id: 'ingco_34', code: 'HSG06', name: 'نظارة واقية سوداء', category: 'سلامة ومعدات', price: 1.50, qty: 5, inStock: true, featured: false, description: 'نظارة حماية للعينين بعدسات داكنة مقاومة للخدش والصدمات.' },
+            { id: 'ingco_35', code: 'HSG04', name: 'نظارة وقاية شفافة', category: 'سلامة ومعدات', price: 1.50, qty: 5, inStock: true, featured: false, description: 'نظارة حماية للعينين بعدسات شفافة واضحة للعمل في الورش والحدادة والنجارة.' },
+            { id: 'ingco_36', code: 'HPC0442', name: 'مقص بواري PVC بلاستيك 225 مم صناعي', category: 'صحية وبواري', price: 10.00, qty: 2, inStock: true, featured: true, description: 'مقص أنابيب وبواري بلاستيك وبي بي آر صناعي بطول 225 مم بشفرة حادة.' },
+            { id: 'ingco_37', code: 'HPCS05428', name: 'مقص بواري PVC بلاستيك 203 مم', category: 'صحية وبواري', price: 8.00, qty: 3, inStock: true, featured: false, description: 'مقص أنابيب وبواري PVC قياس 203 مم للقص النظيف والسريع.' },
+            { id: 'ingco_38', code: 'HBT718', name: 'مسطرين طينة "7 فولاذ', category: 'عدد يدوية', price: 3.00, qty: 5, inStock: true, featured: false, description: 'مسطرين بناء قياس 7 انش بنصل فولاذي متين لأعمال البناء واللياسة.' },
+            { id: 'ingco_39', code: 'HWSG032', name: 'فرد رش مياه 3 حركات على كرت', category: 'صحية وبواري', price: 4.00, qty: 3, inStock: true, featured: false, description: 'مسدس رش مياه للحدائق والغسيل مزود بـ 3 وضعيات للرش.' },
+            { id: 'ingco_40', code: 'HPET1103', name: 'كرار توال كهرباء لون اسود سماكة 0.13 مم صناعية', category: 'كهربائيات', price: 0.50, qty: 40, inStock: true, featured: false, description: 'شريط لاصق عازل للكهرباء باللون الأسود سماكة 0.13 مم عالي المرونة والالتصاق.' },
+            { id: 'ingco_41', code: 'HPET1108', name: 'كرار توال كهرباء لون ابيض سماكة 0.13 مم', category: 'كهربائيات', price: 0.50, qty: 30, inStock: true, featured: false, description: 'شريط لاصق عازل للكهرباء باللون الأبيض سماكة 0.13 مم.' },
+            { id: 'ingco_42', code: 'HPUT78250', name: 'مقشط معدني 10 " صناعي', category: 'دهان وسيليكون', price: 4.00, qty: 3, inStock: true, featured: false, description: 'سكين معجون ومقشط دهان عريض قياس 10 انش بنصل معدني مرن.' },
+            { id: 'ingco_43', code: 'HKSDS0228', name: 'طقم مفكات عدد 2 ق', category: 'عدد يدوية', price: 3.50, qty: 1, inStock: true, featured: false, description: 'طقم مفكات أساسي مكون من قطعتين (عادي ومصالب) بمقابض مريحة.' },
+            { id: 'ingco_44', code: 'ABG031', name: 'فرد بخ هواء على كرت', category: 'عدد وملحقات', price: 4.00, qty: 1, inStock: true, featured: false, description: 'مسدس نفخ هواء لتنظيف الغبار والورش يُوصل بكمبريسر الهواء.' },
+            { id: 'ingco_45', code: 'HCLR0130', name: 'بكرة خيط نتف مع اهرة للعلام', category: 'قياس وموازين', price: 4.00, qty: 1, inStock: true, featured: false, description: 'بكرة خيط علام مع عبوة بودرة ملونة لتحديد الخطوط المستقيمة في البناء والنجارة.' },
+            { id: 'ingco_46', code: 'HTSN0110S', name: 'مقص صاج "10 مستقيم', category: 'عدد يدوية', price: 6.50, qty: 1, inStock: true, featured: false, description: 'مقص صاج وصفائح معدنية قياس 10 انش للقص المستقيم بشفرات مقساة.' },
+            { id: 'ingco_47', code: 'HMPCN2468R', name: 'زلاطة 200 مم / 8 انش (كبس ارجي 4، كبس شريط شبكات للهاتف وانترنيت)', category: 'كهربائيات', price: 8.00, qty: 1, inStock: true, featured: true, description: 'أداة كبس فيش الشبكات والهاتف (RJ45 / RJ11) قياس 8 انش مع قاطعة أسلاك.' },
+            { id: 'ingco_48', code: 'HSDT2018', name: 'مفك فاحص 200*4 مم', category: 'كهربائيات', price: 1.20, qty: 5, inStock: true, featured: false, description: 'مفك فحص كهرباء قياس 200×4 مم بمؤشر إضاءة واضح.' },
+            { id: 'ingco_49', code: 'HLNP08168', name: 'زرادية "6 على كرت', category: 'عدد يدوية', price: 3.50, qty: 2, inStock: true, featured: false, description: 'زرادية رأس طويل قياس 6 انش للأعمال الدقيقة والكهربائية.' },
+            { id: 'ingco_50', code: 'HDCP08168', name: 'قطاعة جنب "6 على كرت', category: 'عدد يدوية', price: 3.60, qty: 2, inStock: true, featured: false, description: 'قطاعة أسلاك جانبية قياس 6 انش بشفرات حادة وقبضة مريحة.' },
+            { id: 'ingco_51', code: 'HCP08188', name: 'بانسة "7 على كرت', category: 'عدد يدوية', price: 4.50, qty: 2, inStock: true, featured: false, description: 'بانسة متعددة الاستخدامات قياس 7 انش للشد والقص.' },
+            { id: 'ingco_52', code: 'HKTH10807', name: 'طقم عدة 7 قطع على كرت', category: 'عدد يدوية', price: 15.00, qty: 1, inStock: true, featured: true, description: 'مجموعة عدد يدوية متكاملة 7 قطع تشمل زرادية ومفكات ومطرقة ومتر ومشرط.' },
+            { id: 'ingco_53', code: 'AKB1001', name: 'طقم رؤوس الماس 25 قطعة', category: 'عدد وملحقات', price: 3.00, qty: 1, inStock: true, featured: false, description: 'طقم رؤوس فك وربط 25 قطعة متنوعة القياسات للمفكات والدريلات.' },
+            { id: 'ingco_54', code: 'HSDT1908', name: 'مفك فاحص 190X4 مم', category: 'كهربائيات', price: 1.00, qty: 5, inStock: true, featured: false, description: 'مفك فاحص جهد كهربائي قياس 190×4 مم.' },
+            { id: 'ingco_55', code: 'HKNS11807', name: 'مشرط معدني جسم المنيوم', category: 'عدد يدوية', price: 2.00, qty: 5, inStock: true, featured: false, description: 'مشرط قطع احترافي بهيكل ألمنيوم متين لشفرات 18 مم.' },
+            { id: 'ingco_56', code: 'HKNS16618', name: 'مشرط مكوشك زر برم', category: 'عدد يدوية', price: 1.50, qty: 5, inStock: true, featured: false, description: 'مشرط مغطى بالمطاط مزود بقفل برم لتثبيت الشفرة بأمان أثناء القص.' },
+            { id: 'ingco_57', code: 'HKNCB181', name: 'علبة شفرات مشرط 18 مم عدد 10 شفرات بعلبة صناعية', category: 'عدد وملحقات', price: 1.00, qty: 5, inStock: true, featured: false, description: 'علبة تحتوي على 10 شفرات مشرط حادة عرض 18 مم للاستخدام الصناعي.' },
+            { id: 'ingco_58', code: 'HKNSB112', name: 'علبة شفرات مشرط 18 مم عدد 10', category: 'عدد وملحقات', price: 0.70, qty: 5, inStock: true, featured: false, description: 'عبوة 10 شفرات مشرط احتياطية عرض 18 مم.' },
+            { id: 'ingco_59', code: 'HCC0841016', name: 'شوكة حفر باطون 25 سم صناعية', category: 'عدد يدوية', price: 3.00, qty: 2, inStock: true, featured: false, description: 'إزميل تكسير باطون مسطح بطول 25 سم من الفولاذ المقسى.' },
+            { id: 'ingco_60', code: 'AKISD0202', name: 'مفك نجاصة قلاب', category: 'عدد يدوية', price: 1.50, qty: 5, inStock: true, featured: false, description: 'مفك قصير (نجاصة) برأس قلاب عادي ومصالب للأماكن الضيقة.' },
+            { id: 'ingco_61', code: 'AKISD26150', name: 'مفك قلاب شق + مصالب محدث', category: 'عدد يدوية', price: 3.00, qty: 2, inStock: true, featured: false, description: 'مفك ثنائي الاستخدام برأس قلاب (شق + مصالب) وقبضة مريحة.' },
+            { id: 'ingco_62', code: 'CHPTB78625', name: 'فرشاة دهان "2.5 سماكة 11 مم بلاستيك', category: 'دهان وسيليكون', price: 0.70, qty: 5, inStock: true, featured: false, description: 'فرشاة دهان قياس 2.5 انش بمقبض بلاستيكي خفيف.' },
+            { id: 'ingco_63', code: 'CHPTB78601', name: 'فرشاة دهان "1 سماكة 10 مم بلاستيك', category: 'دهان وسيليكون', price: 0.50, qty: 2, inStock: true, featured: false, description: 'فرشاة دهان قياس 1 انش للأعمال الدقيقة والزوايا.' },
+            { id: 'ingco_64', code: 'CHPTB786204', name: 'فرشاة دهان "4 سماكة 14 مم بلاستيك', category: 'دهان وسيليكون', price: 1.30, qty: 3, inStock: true, featured: false, description: 'فرشاة دهان عريضة قياس 4 انش لتغطية المساحات بسرعة.' },
+            { id: 'ingco_65', code: 'CHPTB78615', name: 'فرشاة دهان "1.5 سماكة 10 مم بلاستيك', category: 'دهان وسيليكون', price: 0.60, qty: 1, inStock: true, featured: false, description: 'فرشاة دهان قياس 1.5 انش.' },
+            { id: 'ingco_66', code: 'HKSDS0628', name: 'طقم مفكات 6 قطع مكوشك صناعي', category: 'عدد يدوية', price: 9.00, qty: 1, inStock: true, featured: false, description: 'طقم مفكات صناعي 6 قطع متنوعة بمقابض مطاطية مريحة ورؤوس ممغنطة.' },
+            { id: 'ingco_67', code: 'HPS0308', name: 'مقص شجر "8 قبضة المنيوم معالج شفرة عالية الجودة صناعي', category: 'عدد يدوية', price: 10.00, qty: 2, inStock: true, featured: false, description: 'مقص تقليم أشجار ونباتات قياس 8 انش بمقبض ألمنيوم متين وشفرة حادة.' },
+            { id: 'ingco_68', code: 'HECP28160', name: 'قطاعة شريط باطون "6 صناعية', category: 'عدد يدوية', price: 6.00, qty: 6, inStock: true, featured: false, description: 'قطاعة أسلاك التربيط والباطون قياس 6 انش للحدادين.' },
+            { id: 'ingco_69', code: 'HECP02180', name: 'قطاعة شريط باطون "7 صناعية', category: 'عدد يدوية', price: 7.00, qty: 6, inStock: true, featured: false, description: 'قطاعة أسلاك التربيط والباطون قياس 7 انش عالية التحمل.' },
+            { id: 'ingco_70', code: 'MCD202303', name: 'ديسك قص معادن 23.0 سماكة 2 mm', category: 'عدد وملحقات', price: 2.00, qty: 50, inStock: true, featured: false, description: 'قرص قص حديد ومعادن قياس 230 مم بسماكة 2 مم للصاروخ الكبير.' },
+            { id: 'ingco_71', code: 'HMH821500', name: 'مطرقة فولاذ 1500 غرام محدث', category: 'عدد يدوية', price: 10.00, qty: 1, inStock: true, featured: false, description: 'مطرقة تكسير وحدادة ثقيلة بوزن 1.5 كغ من الفولاذ المقسى.' },
+            { id: 'ingco_72', code: 'HMH822000', name: 'مطرقة فولاذ 2000 غرام محدث', category: 'عدد يدوية', price: 12.00, qty: 1, inStock: true, featured: false, description: 'مطرقة تكسير ثقيلة بوزن 2 كغ للأعمال الإنشائية الشاقة.' },
+            { id: 'ingco_73', code: 'DIPL0601', name: 'قفل حديدي 63 مم جوزة برونز', category: 'سلامة ومعدات', price: 5.00, qty: 3, inStock: true, featured: false, description: 'قفل أمان حديدي مقاس 63 مم مزود بقلب نحاسي (برونز) ومفاتيح.' },
+            { id: 'ingco_74', code: 'HCG1809', name: 'ضاغط سيليكون مس', category: 'دهان وسيليكون', price: 3.00, qty: 12, inStock: true, featured: false, description: 'فرد ضغط سيليكون معدني متين لتطبيق عبوات السيليكون بسهولة.' }
+        ];
+
+        let products = [];
+        let settings = { ...DEFAULT_SETTINGS };
+        let cart = [];
+        let selectedCategory = 'الكل';
+        let currencyDisplayMode = 'both';
+        let paymentMethod = 'cod';
+        let isAdminMode = false;
+        let failedPinAttempts = 0;
+        let pinLockoutUntil = 0;
+        let lockoutTimerInterval = null;
+
+        async function hashPinSHA256(pinText) {
+            try {
+                if (window.crypto && window.crypto.subtle) {
+                    const encoder = new TextEncoder();
+                    const data = encoder.encode('alhajji_salt_' + pinText);
+                    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+                    return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+                }
+            } catch (e) {}
+            let hash = 0;
+            const salted = 'alhajji_salt_' + pinText;
+            for (let i = 0; i < salted.length; i++) {
+                hash = ((hash << 5) - hash) + salted.charCodeAt(i);
+                hash |= 0;
+            }
+            return 'fallback_' + Math.abs(hash).toString(16);
+        }
+
+        function getCleanFirebaseBase() {
+            return (settings.firebaseUrl || DEFAULT_FIREBASE_URL).trim().replace(/\/+$/, '');
+        }
+
+        async function pullFromFirebase(showMessage = false) {
+            const base = getCleanFirebaseBase();
+            if (!base) return;
+            try {
+                const res = await fetch(`${base}/storeData.json`, { cache: 'no-store' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                if (data && Array.isArray(data.products) && data.products.length > 0) {
+                    products = data.products;
+                    if (data.settings) {
+                        settings = { ...DEFAULT_SETTINGS, ...data.settings, firebaseUrl: base };
+                    }
+                    saveProductsToStorage();
+                    saveSettingsToStorage();
+                    applySettingsToUI();
+                    renderCategoryFilters();
+                    renderProducts();
+                    updateCloudStatusUI(true);
+                    if (showMessage) showToast('تم تحديث الأصناف والأسعار من السحابة بنجاح');
+                } else {
+                    if (showMessage) showToast('السحابة فارغة حالياً — اضغط "رفع التعديلات للسحابة" أولاً', 'error');
+                }
+            } catch (err) {
+                updateCloudStatusUI(false);
+                if (showMessage) showToast('تعذر الاتصال بالسحابة حالياً، يعمل المتجر على النسخة المحلية', 'error');
+            }
+        }
+
+        async function pushToFirebase(showMessage = false) {
+            const base = getCleanFirebaseBase();
+            if (!base) return;
+            try {
+                const payload = {
+                    products,
+                    settings,
+                    updatedAt: new Date().toISOString()
+                };
+                const res = await fetch(`${base}/storeData.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                updateCloudStatusUI(true);
+                if (showMessage) showToast('تم رفع كافة الأصناف والإعدادات إلى Firebase بنجاح!');
+            } catch (err) {
+                updateCloudStatusUI(false);
+                if (showMessage) showToast('فشل الرفع إلى Firebase — تأكد من اتصال الإنترنت وقواعد Rules', 'error');
+            }
+        }
+
+        function updateCloudStatusUI(isOnline) {
+            const dot = document.getElementById('cloud-status-dot');
+            const label = document.getElementById('cloud-status-label');
+            if (!dot || !label) return;
+            if (isOnline) {
+                dot.className = 'inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse';
+                label.className = 'px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-[11px] font-bold';
+                label.textContent = 'مرتبط بالسحابة (Firebase)';
+            } else {
+                dot.className = 'inline-block w-2.5 h-2.5 rounded-full bg-amber-400';
+                label.className = 'px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/40 text-amber-200 text-[11px] font-bold';
+                label.textContent = 'وضع محلي (دون إنترنت)';
+            }
+        }
+
+        window.onload = async function() {
+            if (isCustomerViewOnly) {
+                const adminBtn = document.getElementById('top-admin-btn');
+                if (adminBtn) adminBtn.style.display = 'none';
+            }
+            await loadFromStorage();
+            applySettingsToUI();
+            renderCategoryFilters();
+            renderProducts();
+            // cart disabled in V1
+            await pullFromFirebase(false);
+        };
+
+        async function loadFromStorage() {
+            try {
+                const savedProducts = localStorage.getItem(STORAGE_KEY_PRODUCTS);
+                products = savedProducts ? JSON.parse(savedProducts) : [...INITIAL_74_PRODUCTS];
+
+                const savedSettings = localStorage.getItem(STORAGE_KEY_SETTINGS);
+                if (savedSettings) {
+                    settings = { ...DEFAULT_SETTINGS, ...JSON.parse(savedSettings) };
+                    if (!settings.firebaseUrl) settings.firebaseUrl = DEFAULT_FIREBASE_URL;
+                } else {
+                    settings = { ...DEFAULT_SETTINGS };
+                    settings.adminPinHash = await hashPinSHA256('1234');
+                    settings.isDefaultPin = true;
+                    saveSettingsToStorage();
+                }
+
+                if (!settings.adminPinHash) {
+                    settings.adminPinHash = await hashPinSHA256('1234');
+                    settings.isDefaultPin = true;
+                    saveSettingsToStorage();
+                }
+
+                const savedCart = localStorage.getItem(STORAGE_KEY_CART);
+                cart = savedCart ? JSON.parse(savedCart) : [];
+            } catch (err) {
+                products = [...INITIAL_74_PRODUCTS];
+            }
+        }
+
+        function saveProductsToStorage() {
+            try { localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(products)); }
+            catch (err) { showToast('مساحة التخزين ممتلئة!', 'error'); }
+        }
+
+        function saveSettingsToStorage() {
+            localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(settings));
+        }
+
+        function saveCartToStorage() {
+            localStorage.setItem(STORAGE_KEY_CART, JSON.stringify(cart));
+        }
+
+        function calculateSYP(usdAmount) {
+            const rate = Number(settings.sypRate) || 158;
+            const rawSyp = Number(usdAmount) * rate;
+            const roundStep = Number(settings.sypRounding) || 1;
+            return roundStep > 1 ? Math.round(rawSyp / roundStep) * roundStep : Math.round(rawSyp);
+        }
+
+        function formatSYP(usdAmount) {
+            return calculateSYP(usdAmount).toLocaleString('en-US');
+        }
+
+        function applySettingsToUI() {
+            document.getElementById('header-store-name').textContent = settings.storeName;
+            document.getElementById('header-store-subtitle').textContent = settings.storeSubtitle;
+            document.getElementById('footer-store-name').textContent = settings.storeName;
+            document.title = settings.storeName;
+
+            const rateFormatted = Number(settings.sypRate).toLocaleString('en-US');
+            const _hrb = document.getElementById('header-rate-badge'); if (_hrb) _hrb.textContent = `1 $ = ${rateFormatted} ل.س`;
+            const _crs = document.getElementById('cart-rate-subtitle'); if (_crs) _crs.textContent = `سعر الصرف: 1$ = ${rateFormatted} ل.س`;
+
+            const quickRateInput = document.getElementById('quick-syp-rate');
+            if (quickRateInput) quickRateInput.value = settings.sypRate;
+
+            const roundSelect = document.getElementById('syp-rounding-select');
+            if (roundSelect) roundSelect.value = String(settings.sypRounding || 1);
+
+            // shamcash disabled in V1
+            updateAdminStats();
+        }
+
+        function updateAdminStats() {
+            const totalItems = products.length;
+            const inStockItems = products.filter(p => p.inStock).length;
+            const outStockItems = totalItems - inStockItems;
+            const totalQty = products.reduce((sum, p) => sum + (Number(p.qty) || 0), 0);
+            const totalValUsd = products.reduce((sum, p) => sum + ((Number(p.price) || 0) * (Number(p.qty) || 0)), 0);
+
+            document.getElementById('stat-total-items').textContent = totalItems;
+            document.getElementById('stat-in-stock').textContent = inStockItems;
+            document.getElementById('stat-out-stock').textContent = outStockItems;
+            document.getElementById('stat-total-qty').textContent = totalQty;
+            document.getElementById('stat-total-value-usd').textContent = `${totalValUsd.toFixed(2)} $`;
+            document.getElementById('stat-total-value-syp').textContent = `${formatSYP(totalValUsd)} ل.س`;
+        }
+
+        function updateQuickExchangeRate(val) {
+            const parsed = parseFloat(val);
+            if (isNaN(parsed) || parsed <= 0) return;
+            settings.sypRate = parsed;
+            saveSettingsToStorage();
+            applySettingsToUI();
+            renderProducts();
+            
+            pushToFirebase(false);
+            showToast(`تم تحديث سعر الصرف إلى 1$ = ${Number(parsed).toLocaleString('en-US')} ل.س`);
+        }
+
+        function setPresetRate(rate) {
+            document.getElementById('quick-syp-rate').value = rate;
+            updateQuickExchangeRate(rate);
+        }
+
+        function updateSypRounding(val) {
+            settings.sypRounding = Number(val) || 1;
+            saveSettingsToStorage();
+            applySettingsToUI();
+            renderProducts();
+            
+            pushToFirebase(false);
+            showToast('تم تحديث تقريب الليرة السورية');
+        }
+
+        function setCurrencyMode(mode) {
+            currencyDisplayMode = mode;
+            ['both', 'usd', 'syp'].forEach(m => {
+                const btn = document.getElementById(`curr-btn-${m}`);
+                if (!btn) return;
+                btn.className = (m === mode)
+                    ? 'px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer bg-[#F39C12] text-[#1C252C]'
+                    : 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-white hover:text-[#F39C12]';
+            });
+            renderProducts();
+        }
+
+        function getCategoryGraphic(category) {
+            const map = {
+                'عدد يدوية': { emoji: '🔨', bg: 'from-slate-100 via-amber-50 to-slate-200' },
+                'قياس وموازين': { emoji: '📏', bg: 'from-amber-50 via-yellow-100/70 to-slate-100' },
+                'دهان وسيليكون': { emoji: '🖌️', bg: 'from-orange-50 via-amber-50 to-slate-100' },
+                'كهربائيات': { emoji: '⚡', bg: 'from-yellow-50 via-amber-100/60 to-slate-100' },
+                'صحية وبواري': { emoji: '🚰', bg: 'from-sky-50 via-slate-100 to-slate-200' },
+                'سلامة ومعدات': { emoji: '🦺', bg: 'from-amber-100/70 via-orange-50 to-slate-100' },
+                'عدد وملحقات': { emoji: '⚙️', bg: 'from-slate-200/80 via-slate-100 to-amber-50' }
+            };
+            const info = map[category] || { emoji: '🛠️', bg: 'from-slate-100 to-amber-50' };
+            return `<div class="w-full h-full bg-gradient-to-br ${info.bg} flex flex-col items-center justify-center p-3 text-center select-none"><div class="w-12 h-12 rounded-2xl bg-white/95 shadow-xs border border-slate-200/80 flex items-center justify-center text-2xl mb-1.5">${info.emoji}</div><span class="text-[11px] font-extrabold text-[#1C252C]/75">${category}</span></div>`;
+        }
+
+        function renderCategoryFilters() {
+            const container = document.getElementById('category-filters');
+            container.innerHTML = CATEGORIES.map(cat => {
+                const isActive = selectedCategory === cat.id;
+                const label = cat.id === 'الكل' ? `الكل (${products.length})` : cat.label;
+                const classes = isActive
+                    ? 'bg-[#F39C12] text-[#1C252C] border-[#F39C12] shadow-sm'
+                    : 'bg-[#26323B] text-white border-white/10 hover:border-[#F39C12]/60 hover:text-[#F39C12]';
+                return `<button type="button" onclick="selectCategory('${cat.id}')" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer ${classes}"><span>${cat.icon}</span><span>${label}</span></button>`;
+            }).join('');
+        }
+
+        function selectCategory(catId) { selectedCategory = catId; renderCategoryFilters(); renderProducts(); }
+        function clearSearch() { document.getElementById('search-input').value = ''; renderProducts(); }
+        function resetFilters() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('in-stock-only').checked = false;
+            document.getElementById('sort-select').value = 'default';
+            selectedCategory = 'الكل';
+            renderCategoryFilters();
+            renderProducts();
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const emptyState = document.getElementById('empty-state');
+            const query = document.getElementById('search-input').value.trim().toLowerCase();
+            document.getElementById('clear-search-btn').classList.toggle('hidden', query.length === 0);
+            const inStockOnly = document.getElementById('in-stock-only').checked;
+            const sortBy = document.getElementById('sort-select').value;
+
+            let filtered = products.filter(item => {
+                const matchesCat = selectedCategory === 'الكل' || (selectedCategory === 'عروض مميزة' && item.featured) || item.category === selectedCategory;
+                const matchesStock = !inStockOnly || item.inStock;
+                const matchesQuery = !query || item.name.toLowerCase().includes(query) || (item.code && item.code.toLowerCase().includes(query)) || (item.description && item.description.toLowerCase().includes(query)) || item.category.toLowerCase().includes(query);
+                return matchesCat && matchesStock && matchesQuery;
+            });
+
+            if (sortBy === 'price-asc') filtered.sort((a, b) => Number(a.price) - Number(b.price));
+            else if (sortBy === 'price-desc') filtered.sort((a, b) => Number(b.price) - Number(a.price));
+            else if (sortBy === 'name-asc') filtered.sort((a, b) => a.name.localeCompare(b.name, 'ar'));
+
+            document.getElementById('results-count').textContent = `${filtered.length} صنف`;
+            if (filtered.length === 0) { grid.innerHTML = ''; emptyState.classList.remove('hidden'); return; }
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(item => {
+                const formattedPrice = Number(item.price).toFixed(2);
+                const formattedSyp = formatSYP(item.price);
+                const stockBadge = item.inStock
+                    ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-emerald-600 text-white shadow-xs">متوفر</span>`
+                    : `<span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-red-600 text-white shadow-xs">نفدت الكمية</span>`;
+                const featuredBadge = item.featured ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-[#F39C12] text-[#1C252C] shadow-xs">⭐ مميز</span>` : '';
+                const imageContent = item.image
+                    ? `<img src="${item.image}" alt="${escapeHtml(item.name)}" onerror="this.parentElement.innerHTML=getCategoryGraphic('${item.category}')" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">`
+                    : getCategoryGraphic(item.category);
+
+                const priceBlockHtml = `<div class="flex items-center justify-between"><span class="text-xs font-bold text-slate-500">السعر:</span><span class="text-lg sm:text-xl font-black text-[#1C252C]">${formattedSyp} <span class="text-xs sm:text-sm font-extrabold text-[#E67E22]">ل.س</span></span></div>`;
+
+                const bottomSection = isAdminMode
+                    ? `<div class="space-y-2 pt-1"><div class="flex items-center justify-between gap-1.5 bg-white p-1.5 rounded-xl border border-slate-200 text-xs"><span class="font-bold text-slate-500">سريع ($):</span><input type="number" step="0.01" min="0" value="${formattedPrice}" dir="ltr" onchange="quickUpdatePrice('${item.id}', this.value)" class="w-20 px-2 py-1 rounded-lg border border-slate-300 font-black text-center text-[#1C252C] outline-none focus:border-[#F39C12]"><button type="button" onclick="quickToggleStock('${item.id}')" class="px-2 py-1 rounded-lg font-extrabold text-[11px] cursor-pointer ${item.inStock ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-700'}">${item.inStock ? '✓ متوفر' : '✕ نفد'}</button></div><div class="grid grid-cols-2 gap-1.5"><button type="button" onclick="openProductModal('${item.id}')" class="py-2 px-2.5 rounded-xl bg-[#1C252C] text-[#F39C12] font-extrabold text-xs cursor-pointer">✏️ تعديل كامل</button><button type="button" onclick="askDeleteProduct('${item.id}')" class="py-2 px-2.5 rounded-xl bg-red-50 text-red-600 font-extrabold text-xs cursor-pointer">🗑️ حذف</button></div></div>`
+                    : `<button type="button" onclick="orderProductViaWhatsApp('${item.id}')" ${!item.inStock ? 'disabled' : ''} class="w-full py-2.5 px-4 rounded-xl font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition ${item.inStock ? 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-xs cursor-pointer' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}"><span>${item.inStock ? '💬 اطلب عبر واتساب' : 'غير متوفر حالياً'}</span></button>`;
+
+                return `<article class="product-card group bg-white rounded-3xl border border-slate-200/90 overflow-hidden flex flex-col justify-between shadow-xs"><div><div class="relative h-40 w-full overflow-hidden bg-slate-100 border-b border-slate-100">${imageContent}<div class="absolute top-2.5 right-2.5 flex items-center gap-1">${stockBadge}${featuredBadge}</div><div class="absolute bottom-2.5 left-2.5"><span dir="ltr" class="px-2 py-0.5 rounded-md text-[11px] font-mono font-black bg-[#1C252C]/90 text-[#F39C12] shadow-xs">${escapeHtml(item.code)}</span></div></div><div class="p-4 space-y-1.5"><div class="flex items-center justify-between text-[11px] font-bold text-[#E67E22]"><span>${escapeHtml(item.category)}</span>${isAdminMode ? `<span class="text-slate-500">المخزون: ${item.qty || 0}</span>` : ''}</div><h3 class="font-extrabold text-sm sm:text-base text-[#1C252C] line-clamp-2 leading-snug">${escapeHtml(item.name)}</h3><p class="text-xs text-slate-500 line-clamp-2 min-h-[2rem]">${escapeHtml(item.description || 'عدة صناعية ومستلزمات عالية الجودة.')}</p></div></div><div class="px-4 pb-4 pt-2.5 border-t border-slate-100 mt-auto space-y-2 bg-slate-50/70">${priceBlockHtml}${bottomSection}</div></article>`;
+            }).join('');
+        }
+
+        function handleAdminAccess() {
+            if (isCustomerViewOnly) return;
+            if (isAdminMode) {
+                isAdminMode = false;
+                sessionStorage.removeItem(SESSION_ADMIN_KEY);
+                updateAdminUI();
+                showToast('تم إغلاق لوحة الإدارة');
+            } else {
+                document.getElementById('pin-input').value = '';
+                document.getElementById('pin-modal').classList.remove('hidden');
+                updatePinLockoutUI();
+                setTimeout(() => document.getElementById('pin-input').focus(), 100);
+            }
+        }
+
+        function updatePinLockoutUI() {
+            const msgEl = document.getElementById('pin-lockout-msg');
+            const submitBtn = document.getElementById('pin-submit-btn');
+            if (pinLockoutUntil > Date.now()) {
+                const secs = Math.ceil((pinLockoutUntil - Date.now()) / 1000);
+                msgEl.textContent = `تم إيقاف المحاولات مؤقتاً. انتظر ${secs} ثانية.`;
+                msgEl.classList.remove('hidden');
+                submitBtn.disabled = true;
+            } else {
+                msgEl.classList.add('hidden');
+                submitBtn.disabled = false;
+                if (lockoutTimerInterval) { clearInterval(lockoutTimerInterval); lockoutTimerInterval = null; }
+            }
+        }
+
+        async function verifyAdminPin(e) {
+            e.preventDefault();
+            if (pinLockoutUntil > Date.now()) { updatePinLockoutUI(); return; }
+            const entered = document.getElementById('pin-input').value.trim();
+            const enteredHash = await hashPinSHA256(entered);
+            if (enteredHash === settings.adminPinHash) {
+                failedPinAttempts = 0;
+                closePinModal();
+                isAdminMode = true;
+                sessionStorage.setItem(SESSION_ADMIN_KEY, '1');
+                updateAdminUI();
+                showToast('تم تفعيل لوحة الإدارة بنجاح');
+            } else {
+                failedPinAttempts++;
+                if (failedPinAttempts >= 5) {
+                    pinLockoutUntil = Date.now() + 30000;
+                    failedPinAttempts = 0;
+                    updatePinLockoutUI();
+                    lockoutTimerInterval = setInterval(updatePinLockoutUI, 1000);
+                } else {
+                    showToast(`الرمز السري غير صحيح (${failedPinAttempts}/5)`, 'error');
+                }
+            }
+        }
+
+        function closePinModal() { document.getElementById('pin-modal').classList.add('hidden'); }
+
+        function updateAdminUI() {
+            const panel = document.getElementById('admin-panel');
+            const btn = document.getElementById('top-admin-btn');
+            const btnText = document.getElementById('top-admin-btn-text');
+            const defaultWarn = document.getElementById('default-pin-warning');
+            if (isAdminMode) {
+                panel.classList.remove('hidden');
+                btn.className = 'flex items-center gap-1.5 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl text-xs sm:text-sm font-black bg-emerald-600 text-white shadow-sm transition cursor-pointer';
+                btnText.textContent = 'خروج من الإدارة';
+                if (defaultWarn) defaultWarn.classList.toggle('hidden', !settings.isDefaultPin);
+                updateAdminStats();
+            } else {
+                panel.classList.add('hidden');
+                btn.className = 'flex items-center gap-1.5 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-[#26323B] text-[#F39C12] border border-[#F39C12]/40 transition cursor-pointer';
+                btnText.textContent = 'الإدارة';
+            }
+            renderProducts();
+        }
+
+        function quickUpdatePrice(id, val) {
+            const parsed = parseFloat(val);
+            if (isNaN(parsed) || parsed < 0) return;
+            const idx = products.findIndex(p => p.id === id);
+            if (idx !== -1) {
+                products[idx].price = parsed;
+                saveProductsToStorage();
+                updateAdminStats();
+                renderProducts();
+                pushToFirebase(false);
+                showToast('تم تحديث سعر الصنف ومزامنته');
+            }
+        }
+
+        function quickToggleStock(id) {
+            const idx = products.findIndex(p => p.id === id);
+            if (idx !== -1) {
+                products[idx].inStock = !products[idx].inStock;
+                saveProductsToStorage();
+                updateAdminStats();
+                renderProducts();
+                pushToFirebase(false);
+                showToast(products[idx].inStock ? 'متوفر' : 'غير متوفر');
+            }
+        }
+
+        function openProductModal(productId = null) {
+            document.getElementById('product-form').reset();
+            if (productId) {
+                const item = products.find(p => p.id === productId);
+                if (!item) return;
+                document.getElementById('product-modal-title').textContent = 'تعديل بيانات الصنف';
+                document.getElementById('prod-id').value = item.id;
+                document.getElementById('prod-name').value = item.name;
+                document.getElementById('prod-code').value = item.code || '';
+                document.getElementById('prod-category').value = item.category;
+                document.getElementById('prod-price').value = item.price;
+                document.getElementById('prod-qty').value = item.qty || 0;
+                document.getElementById('prod-stock').value = String(item.inStock);
+                document.getElementById('prod-featured').value = String(Boolean(item.featured));
+                document.getElementById('prod-desc').value = item.description || '';
+                document.getElementById('prod-image-data').value = item.image || '';
+                if (item.image && item.image.startsWith('http')) document.getElementById('prod-image-url').value = item.image;
+                updateImagePreview(item.image);
+            } else {
+                document.getElementById('product-modal-title').textContent = 'إضافة صنف جديد للمركز';
+                document.getElementById('prod-id').value = '';
+                document.getElementById('prod-image-data').value = '';
+                updateImagePreview('');
+            }
+            updateModalSypPreview();
+            document.getElementById('product-modal').classList.remove('hidden');
+        }
+        function closeProductModal() { document.getElementById('product-modal').classList.add('hidden'); }
+        function updateModalSypPreview() {
+            const usd = parseFloat(document.getElementById('prod-price').value) || 0;
+            document.getElementById('modal-syp-preview').textContent = `≈ ${formatSYP(usd)} ل.س`;
+        }
+
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const MAX_SIZE = 550;
+                    let w = img.width, h = img.height;
+                    if (w > h && w > MAX_SIZE) { h *= MAX_SIZE / w; w = MAX_SIZE; }
+                    else if (h > MAX_SIZE) { w *= MAX_SIZE / h; h = MAX_SIZE; }
+                    canvas.width = w; canvas.height = h;
+                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                    const compressed = canvas.toDataURL('image/jpeg', 0.78);
+                    document.getElementById('prod-image-data').value = compressed;
+                    document.getElementById('prod-image-url').value = '';
+                    updateImagePreview(compressed);
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+        function handleImageUrlInput(url) { document.getElementById('prod-image-data').value = url.trim(); updateImagePreview(url.trim()); }
+        function clearProductImage() { document.getElementById('prod-image-file').value = ''; document.getElementById('prod-image-url').value = ''; document.getElementById('prod-image-data').value = ''; updateImagePreview(''); }
+        function updateImagePreview(src) { document.getElementById('image-preview-box').innerHTML = src ? `<img src="${src}" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='🛠️'">` : '🛠️'; }
+
+        function saveProduct(e) {
+            e.preventDefault();
+            const id = document.getElementById('prod-id').value;
+            const name = document.getElementById('prod-name').value.trim();
+            const code = document.getElementById('prod-code').value.trim().toUpperCase();
+            const category = document.getElementById('prod-category').value;
+            const price = parseFloat(document.getElementById('prod-price').value) || 0;
+            const qty = parseInt(document.getElementById('prod-qty').value, 10) || 0;
+            const inStock = document.getElementById('prod-stock').value === 'true';
+            const featured = document.getElementById('prod-featured').value === 'true';
+            const description = document.getElementById('prod-desc').value.trim();
+            const image = document.getElementById('prod-image-data').value;
+
+            if (id) {
+                const index = products.findIndex(p => p.id === id);
+                if (index !== -1) products[index] = { ...products[index], name, code, category, price, qty, inStock, featured, description, image };
+            } else {
+                products.unshift({ id: 'prod_' + Date.now(), name, code, category, price, qty, inStock, featured, description, image });
+            }
+            saveProductsToStorage();
+            renderCategoryFilters();
+            updateAdminStats();
+            renderProducts();
+            closeProductModal();
+            pushToFirebase(true);
+        }
+
+        function askDeleteProduct(productId) {
+            const item = products.find(p => p.id === productId);
+            if (!item) return;
+            openConfirmModal('حذف الصنف', `هل أنت متأكد من حذف "${item.name}" نهائياً؟`, () => {
+                products = products.filter(p => p.id !== productId);
+                cart = cart.filter(c => c.productId !== productId);
+                saveProductsToStorage();
+                saveCartToStorage();
+                renderCategoryFilters();
+                updateAdminStats();
+                renderProducts();
+                // cart disabled in V1
+                pushToFirebase(false);
+                showToast('تم حذف الصنف بنجاح');
+            });
+        }
+
+        function openBulkModal() { document.getElementById('bulk-modal').classList.remove('hidden'); }
+        function closeBulkModal() { document.getElementById('bulk-modal').classList.add('hidden'); }
+        function applyBulkPriceChange(e) {
+            e.preventDefault();
+            const cat = document.getElementById('bulk-category').value;
+            const percent = parseFloat(document.getElementById('bulk-percent').value);
+            if (isNaN(percent) || percent === 0) return;
+            const multiplier = 1 + (percent / 100);
+            products.forEach(p => { if (cat === 'الكل' || p.category === cat) p.price = Math.max(0.01, Math.round(Number(p.price) * multiplier * 100) / 100); });
+            saveProductsToStorage();
+            updateAdminStats();
+            renderProducts();
+            closeBulkModal();
+            pushToFirebase(true);
+        }
+
+        function openImportModal() { document.getElementById('import-modal').classList.remove('hidden'); }
+        function closeImportModal() { document.getElementById('import-modal').classList.add('hidden'); }
+        function exportProductsCSV() {
+            const headers = ['الكود', 'اسم الصنف', 'القسم', 'سعر المبيع ($)', 'السعر بالليرة السورية', 'الكمية', 'الحالة'];
+            const rows = products.map(p => [p.code, `"${(p.name || '').replace(/"/g, '""')}"`, p.category, Number(p.price).toFixed(2), calculateSYP(p.price), p.qty || 0, p.inStock ? 'متوفر' : 'غير متوفر'].join(','));
+            const blob = new Blob(['\uFEFF' + [headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = `alhajji-prices-${new Date().toISOString().slice(0, 10)}.csv`; a.click(); URL.revokeObjectURL(url);
+        }
+        function handleCSVFileUpload(event) {
+            const file = event.target.files[0]; if (!file) return;
+            const reader = new FileReader(); reader.onload = e => { document.getElementById('csv-paste-area').value = e.target.result; }; reader.readAsText(file);
+        }
+        function processCSVImport() {
+            const raw = document.getElementById('csv-paste-area').value.trim(); if (!raw) return;
+            const lines = raw.split(/\r?\n/).filter(l => l.trim() !== '');
+            lines.forEach(line => {
+                const sep = line.includes('\t') ? '\t' : ',';
+                const parts = line.split(sep).map(s => s.trim().replace(/^"|"$/g, ''));
+                if (parts.length < 2) return;
+                const code = (parts[0] || ('ITEM-' + Math.floor(1000 + Math.random() * 9000))).toUpperCase();
+                const name = parts[1];
+                const category = CATEGORIES.some(c => c.id === parts[2]) ? parts[2] : 'عدد يدوية';
+                const price = parseFloat(parts[3]);
+                const qty = parseInt(parts[4], 10) || 1;
+                if (!name || isNaN(price)) return;
+                const idx = products.findIndex(p => p.code.toUpperCase() === code);
+                if (idx !== -1) { products[idx].name = name; products[idx].price = price; products[idx].qty = qty; }
+                else products.unshift({ id: 'prod_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), code, name, category, price, qty, inStock: true, featured: false, description: '' });
+            });
+            saveProductsToStorage(); renderCategoryFilters(); updateAdminStats(); renderProducts(); closeImportModal(); pushToFirebase(true);
+        }
+
+        function selectPaymentMethod(method) {
+            paymentMethod = method;
+            const codBtn = document.getElementById('pay-btn-cod');
+            const scBtn = document.getElementById('pay-btn-shamcash');
+            const scBox = document.getElementById('shamcash-checkout-box');
+            if (method === 'shamcash') {
+                scBtn.className = 'py-2.5 px-2 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-800 text-xs font-black transition cursor-pointer';
+                codBtn.className = 'py-2.5 px-2 rounded-xl border-2 border-slate-200 bg-white text-slate-600 text-xs font-bold transition cursor-pointer';
+                scBox.classList.remove('hidden');
+            } else {
+                codBtn.className = 'py-2.5 px-2 rounded-xl border-2 border-[#F39C12] bg-amber-50 text-[#1C252C] text-xs font-black transition cursor-pointer';
+                scBtn.className = 'py-2.5 px-2 rounded-xl border-2 border-slate-200 bg-white text-slate-600 text-xs font-bold transition cursor-pointer';
+                scBox.classList.add('hidden');
+            }
+        }
+
+        function updateShamCashCartUI() {
+            const qrWrap = document.getElementById('cart-shamcash-qr-wrap');
+            const codeWrap = document.getElementById('cart-shamcash-code-wrap');
+            const codeEl = document.getElementById('cart-shamcash-code');
+            if (settings.shamCashQR) {
+                qrWrap.innerHTML = `<img src="${settings.shamCashQR}" alt="ShamCash QR" class="w-40 h-40 object-contain rounded-xl border border-slate-200 bg-white p-1">`;
+            } else {
+                qrWrap.innerHTML = `<div class="w-36 h-36 rounded-xl bg-slate-100 border border-dashed border-slate-300 flex items-center justify-center text-xs text-slate-400 p-2">لم يتم رفع صورة باركود شام كاش بعد</div>`;
+            }
+            if (settings.shamCashCode) {
+                codeEl.textContent = settings.shamCashCode;
+                codeWrap.classList.remove('hidden');
+            } else {
+                codeWrap.classList.add('hidden');
+            }
+        }
+
+        function copyShamCashCode() {
+            if (!settings.shamCashCode) return;
+            navigator.clipboard?.writeText(settings.shamCashCode);
+            showToast('تم نسخ كود حساب شام كاش');
+        }
+
+        function addToCart(productId) {
+            const item = products.find(p => p.id === productId);
+            if (!item || !item.inStock) return;
+            const existing = cart.find(c => c.productId === productId);
+            if (existing) existing.qty += 1; else cart.push({ productId, qty: 1 });
+            saveCartToStorage(); // cart disabled in V1 showToast(`تمت إضافة "${item.name}" إلى السلة`);
+        }
+        function updateCartQty(productId, delta) {
+            const index = cart.findIndex(c => c.productId === productId); if (index === -1) return;
+            cart[index].qty += delta; if (cart[index].qty <= 0) cart.splice(index, 1);
+            saveCartToStorage(); // cart disabled in V1 renderCartItems();
+        }
+        function clearCart() { cart = []; saveCartToStorage(); // cart disabled in V1 renderCartItems(); }
+        function updateCartBadge() { document.getElementById('cart-badge').textContent = cart.reduce((sum, item) => sum + item.qty, 0); }
+        function openCartDrawer() { renderCartItems(); // shamcash disabled in V1 document.getElementById('cart-drawer').classList.remove('hidden'); }
+        function closeCartDrawer() { document.getElementById('cart-drawer').classList.add('hidden'); }
+
+        function renderCartItems() {
+            const container = document.getElementById('cart-items-container');
+            const footer = document.getElementById('cart-footer');
+            if (cart.length === 0) {
+                footer.classList.add('hidden');
+                container.innerHTML = `<div class="h-full flex flex-col items-center justify-center text-center py-12 px-4"><div class="w-16 h-16 rounded-2xl bg-slate-100 flex items-center justify-center text-3xl mb-3">🛒</div><h4 class="font-extrabold text-[#1C252C] mb-1">السلة فارغة حالياً</h4><p class="text-xs text-slate-500">أضف العدد والمستلزمات لإرسال الطلب</p></div>`;
+                return;
+            }
+            footer.classList.remove('hidden');
+            let totalUsd = 0;
+            container.innerHTML = cart.map(entry => {
+                const product = products.find(p => p.id === entry.productId);
+                if (!product) return '';
+                const subUsd = product.price * entry.qty;
+                totalUsd += subUsd;
+                return `<div class="flex items-center justify-between gap-2.5 p-3 rounded-2xl bg-slate-50 border border-slate-200"><div class="flex-grow min-w-0"><span dir="ltr" class="inline-block text-[10px] font-mono font-black bg-[#1C252C] text-[#F39C12] px-1.5 py-0.5 rounded mb-0.5">${escapeHtml(product.code)}</span><h4 class="font-extrabold text-xs sm:text-sm text-[#1C252C] truncate">${escapeHtml(product.name)}</h4><p class="text-xs text-slate-600 font-bold mt-0.5">${Number(product.price).toFixed(2)}$ × ${entry.qty} = <strong class="text-[#1C252C]">${subUsd.toFixed(2)}$</strong> <span class="text-[#E67E22] font-extrabold mr-1">(${formatSYP(subUsd)} ل.س)</span></p></div><div class="flex items-center gap-1 bg-white border border-slate-200 rounded-xl p-1 shrink-0"><button type="button" onclick="updateCartQty('${product.id}', 1)" class="w-7 h-7 rounded-lg bg-[#1C252C] text-white font-black flex items-center justify-center cursor-pointer">+</button><span class="w-6 text-center text-xs font-black">${entry.qty}</span><button type="button" onclick="updateCartQty('${product.id}', -1)" class="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 font-black flex items-center justify-center cursor-pointer">-</button></div></div>`;
+            }).join('');
+            document.getElementById('cart-total-price').textContent = `${totalUsd.toFixed(2)} $`;
+            document.getElementById('cart-total-syp').textContent = `${formatSYP(totalUsd)} ل.س`;
+        }
+
+        function buildOrderMessage() {
+            const note = document.getElementById('customer-note').value.trim();
+            const rateFormatted = Number(settings.sypRate).toLocaleString('en-US');
+            const payLabel = paymentMethod === 'shamcash' ? 'الدفع عبر شام كاش (ShamCash)' : 'الدفع كاش عند الاستلام';
+            let lines = [`السلام عليكم، أرغب بطلب الأصناف التالية من *${settings.storeName}*:\n`];
+            let totalUsd = 0;
+            cart.forEach((entry, idx) => {
+                const product = products.find(p => p.id === entry.productId);
+                if (product) {
+                    const sub = product.price * entry.qty;
+                    totalUsd += sub;
+                    lines.push(`${idx + 1}. *[${product.code}]* ${product.name}\n   الكمية: ${entry.qty} × ${Number(product.price).toFixed(2)}$ = *${sub.toFixed(2)}$* (${formatSYP(sub)} ل.س)`);
+                }
+            });
+            lines.push(`\n*المجموع بالدولار:* ${totalUsd.toFixed(2)}$`);
+            lines.push(`*المعادل بالليرة السورية:* ${formatSYP(totalUsd)} ل.س (1$ = ${rateFormatted} ل.س)`);
+            lines.push(`*طريقة الدفع:* ${payLabel}`);
+            if (note) lines.push(`*الاسم / العنوان:* ${note}`);
+            return lines.join('\n');
+        }
+
+        function sendOrderViaWhatsApp() {
+            if (cart.length === 0) return;
+            const phone = (settings.whatsapp || '').replace(/[^0-9]/g, '');
+            const url = phone ? `https://wa.me/${phone}?text=${encodeURIComponent(buildOrderMessage())}` : `https://wa.me/?text=${encodeURIComponent(buildOrderMessage())}`;
+            window.open(url, '_blank');
+        }
+
+        
+        function orderProductViaWhatsApp(productId) {
+            const item = products.find(p => p.id === productId);
+            if (!item || !item.inStock) return;
+            const sypPrice = formatSYP(item.price);
+            const msg = [
+                `السلام عليكم، أرغب بطلب هذا الصنف من *${settings.storeName}*:`,
+                `• *الكود:* ${item.code}`,
+                `• *الصنف:* ${item.name}`,
+                `• *السعر:* ${sypPrice} ل.س`
+            ].join('\n');
+            const phone = (settings.whatsapp || '').replace(/[^0-9]/g, '');
+            const url = phone ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+            window.open(url, '_blank');
+        }
+
+        function openDirectWhatsApp() {
+            const phone = (settings.whatsapp || '').replace(/[^0-9]/g, '');
+            const text = `السلام عليكم، أستفسر عن أصناف في ${settings.storeName}`;
+            window.open(phone ? `https://wa.me/${phone}?text=${encodeURIComponent(text)}` : `https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        function copyOrderToClipboard() {
+            if (cart.length === 0) return;
+            navigator.clipboard?.writeText(buildOrderMessage());
+            showToast('تم نسخ الفاتورة بنجاح');
+        }
+
+        function openSettingsModal() {
+            document.getElementById('set-store-name').value = settings.storeName;
+            document.getElementById('set-store-subtitle').value = settings.storeSubtitle;
+            document.getElementById('set-whatsapp').value = settings.whatsapp;
+            document.getElementById('set-firebase-url').value = settings.firebaseUrl || DEFAULT_FIREBASE_URL;
+            
+            
+            
+            document.getElementById('set-admin-pin').value = '';
+            document.getElementById('settings-modal').classList.remove('hidden');
+        }
+        function closeSettingsModal() { document.getElementById('settings-modal').classList.add('hidden'); }
+
+        function handleShamCashQRUpload(event) {
+            const file = event.target.files[0]; if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                document.getElementById('set-shamcash-qr-data').value = e.target.result;
+                document.getElementById('shamcash-qr-preview').innerHTML = `<img src="${e.target.result}" class="w-full h-full object-cover">`;
+            };
+            reader.readAsDataURL(file);
+        }
+        function clearShamCashQR() {
+            document.getElementById('set-shamcash-qr-data').value = '';
+            document.getElementById('shamcash-qr-preview').innerHTML = 'QR';
+        }
+
+        async function saveStoreSettings(e) {
+            e.preventDefault();
+            settings.storeName = document.getElementById('set-store-name').value.trim() || DEFAULT_SETTINGS.storeName;
+            settings.storeSubtitle = document.getElementById('set-store-subtitle').value.trim();
+            settings.whatsapp = document.getElementById('set-whatsapp').value.trim();
+            settings.firebaseUrl = document.getElementById('set-firebase-url').value.trim() || DEFAULT_FIREBASE_URL;
+            
+            
+
+            const newPin = document.getElementById('set-admin-pin').value.trim();
+            if (newPin) {
+                if (newPin.length < 4) { showToast('الرمز السري 4 خانات على الأقل', 'error'); return; }
+                settings.adminPinHash = await hashPinSHA256(newPin);
+                settings.isDefaultPin = (newPin === '1234');
+            }
+            saveSettingsToStorage();
+            applySettingsToUI();
+            updateAdminUI();
+            closeSettingsModal();
+            pushToFirebase(true);
+        }
+
+        function exportDataJSON() {
+            const blob = new Blob([JSON.stringify({ store: 'Al-Hajji Center', exportedAt: new Date().toISOString(), settings, products }, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = `alhajji-backup-${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(url);
+        }
+        function importDataJSON(event) {
+            const file = event.target.files[0]; if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (Array.isArray(data.products)) {
+                        products = data.products;
+                        if (data.settings) settings = { ...DEFAULT_SETTINGS, ...data.settings };
+                        saveSettingsToStorage(); saveProductsToStorage(); applySettingsToUI(); renderCategoryFilters(); renderProducts(); closeSettingsModal();
+                        pushToFirebase(true);
+                    }
+                } catch (err) { showToast('ملف غير صالح', 'error'); }
+            };
+            reader.readAsText(file);
+        }
+
+        function confirmResetIngcoData() {
+            openConfirmModal('إعادة ضبط الكتالوج', 'هل تريد استرجاع الـ 74 صنفاً الأصلية؟', () => {
+                products = [...INITIAL_74_PRODUCTS];
+                saveProductsToStorage(); renderCategoryFilters(); updateAdminStats(); renderProducts(); closeSettingsModal(); pushToFirebase(true);
+            });
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `${type === 'error' ? 'bg-red-600 text-white' : 'bg-[#1C252C] text-white border-r-4 border-[#F39C12]'} px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all duration-300`;
+            toast.innerHTML = `<span>${type === 'error' ? '⚠️' : '✅'}</span><span>${escapeHtml(message)}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 3000);
+        }
+        function openConfirmModal(title, message, onConfirm) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+            document.getElementById('confirm-yes-btn').onclick = () => { closeConfirmModal(); onConfirm(); };
+            document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+        function closeConfirmModal() { document.getElementById('confirm-modal').classList.add('hidden'); }
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+        }
+    </script>
+</body>
+</html>
